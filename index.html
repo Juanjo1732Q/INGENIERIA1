@@ -18,7 +18,7 @@
       padding: 20px;
     }
 
-    h1 {
+    h1, h2 {
       text-align: center;
       color: #333;
     }
@@ -63,6 +63,8 @@
       font-weight: bold;
     }
   </style>
+</head>
+<body>
   <div class="resultado">
     <h2>Registro de producción por día</h2>
     <table>
@@ -70,14 +72,12 @@
         <th>Día</th>
         <th>Piezas producidas</th>
       </tr>
-      
     </table>
 
     <p id="rendimiento" class=""></p>
     <p id="totalPiezas"></p>
     <p id="valorTotal"></p>
   </div>
-<body>
     <script>
         let usuario = prompt("Holaa, ingresa el nombre del operario");
 let componente = parseInt(prompt("Seleccione el tipo de componente producida por el operario:\n[1-Polímeros, 2-Cerámicos, 3-Metales]"));
