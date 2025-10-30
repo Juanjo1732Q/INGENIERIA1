@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrador</title>
+</head> <h2> Ejercicio Web Integrador </h2>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Control de Producción</title>
+  <style>
+    body {
+      background-color: #e6f0f8; /* azul pálido */
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .resultado {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 600px;
+      margin: 20px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    .bajo {
+      color: red;
+      font-weight: bold;
+    }
+
+    .medio {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .alto {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+  <div class="resultado">
+    <h2>Registro de producción por día</h2>
+    <table>
+      <tr>
+        <th>Día</th>
+        <th>Piezas producidas</th>
+      </tr>
+      
+    </table>
+
+    <p id="rendimiento" class=""></p>
+    <p id="totalPiezas"></p>
+    <p id="valorTotal"></p>
+  </div>
+<body>
+    <script>
+        let usuario = prompt("Holaa, ingresa el nombre del operario");
+let componente = parseInt(prompt("Seleccione el tipo de componente producida por el operario:\n[1-Polímeros, 2-Cerámicos, 3-Metales]"));
+let valor;
+
+switch (componente) {
+  case 1:
+    valor = 5000;
+    break;
+  case 2:
+    valor = 7000;
+    break;
+  case 3:
+    valor = 10000;
+    break;
+  default:
+    valor = 0;
+    alert("Componente no válido");
+}
+
+let piezastotal = 0;
+let piezasdia = [];
+let continuar = "s";
+
+while (continuar === "s") {
+  let piezas = parseInt(prompt("Ingrese la cantidad de piezas producidas hoy:"));
+  piezasdia.push(piezas);
+  piezastotal += piezas;
+  continuar = prompt("¿Desea agregar otro día? [s/n]").toLowerCase();
+}
+
+document.writeln("<h2>Registro de producción por día</h2>");
+for (let i = 0; i < piezasdia.length; i++) {
+  document.writeln("<p>Día " + (i + 1) + ": " + piezasdia[i] + " piezas</p>");
+}
+
+if (piezastotal < 50) {
+  document.writeln("<p class='Bajo'>El Rendimiento del operario " + usuario + " es BAJO</p>");
+} else if (piezastotal >= 50 && piezastotal < 100) {
+  document.writeln("<p class='Medio'>El Rendimiento del operario " + usuario + " es ACEPTABLE</p>");
+} else {
+  document.writeln("<p class='Alto'>El Rendimiento del operario " + usuario + " es EXCELENTE</p>");
+}
+
+let totalValor = piezastotal * valor;
+document.writeln("<p>Total de piezas producidas: " + piezastotal + "</p>");
+document.writeln("<p>Valor total producido: $" + totalValor + "</p>");
+        
+  
+        
+        
+    </script>
+    
+</body>
+</html>
